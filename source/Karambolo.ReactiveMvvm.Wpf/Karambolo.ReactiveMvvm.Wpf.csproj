@@ -19,32 +19,7 @@
   </ItemGroup>
 
   <Choose>
-    <When Condition="'$(TargetFramework)' == 'netcoreapp3.0'">
-      <PropertyGroup>
-        <DefineConstants>BACKPORTS_SCHEDULER;$(DefineConstants)</DefineConstants>
-      </PropertyGroup>
-
-      <ItemGroup>
-        <Compile Update="Properties\WpfResources.Designer.cs">
-          <DependentUpon>WpfResources.resx</DependentUpon>
-          <DesignTime>True</DesignTime>
-          <AutoGen>True</AutoGen>
-        </Compile>
-      </ItemGroup>
-
-      <ItemGroup>
-        <EmbeddedResource Update="Properties\WpfResources.resx">
-          <LastGenOutput>WpfResources.Designer.cs</LastGenOutput>
-          <Generator>ResXFileCodeGenerator</Generator>
-        </EmbeddedResource>
-      </ItemGroup>
-    </When>
-
-    <Otherwise>
-      <ItemGroup Condition="'$(TargetFramework)' != 'net462'">
-        <PackageReference Include="System.Reactive.Wpf" Version="7.0.0-preview.1" />
-      </ItemGroup>
-
+    <When Condition="'$(TargetFramework)' == 'net462'">
       <ItemGroup>
         <Compile Remove="Properties\WpfResources.Designer.cs"/>
         <None Include="Properties\WpfResources.Designer.cs">
@@ -53,6 +28,25 @@
 
         <EmbeddedResource Remove="Properties\WpfResources.resx"/>
         <None Include="Properties\WpfResources.resx" />
+      </ItemGroup>
+    </When>
+
+    <Otherwise>
+      <PropertyGroup>
+        <DefineConstants>NEEDS_SCHEDULER;$(DefineConstants)</DefineConstants>
+      </PropertyGroup>
+
+      <ItemGroup>
+        <Compile Update="Properties\WpfResources.Designer.cs">
+          <DependentUpon>WpfResources.resx</DependentUpon>
+          <DesignTime>True</DesignTime>
+          <AutoGen>True</AutoGen>
+        </Compile>
+
+        <EmbeddedResource Update="Properties\WpfResources.resx">
+          <LastGenOutput>WpfResources.Designer.cs</LastGenOutput>
+          <Generator>ResXFileCodeGenerator</Generator>
+        </EmbeddedResource>
       </ItemGroup>
     </Otherwise>
   </Choose>

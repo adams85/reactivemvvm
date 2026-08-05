@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reactive;
 using System.Reactive.Disposables;
@@ -9,6 +10,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using GettingStarted.Messages;
 using GettingStarted.ViewModels;
@@ -26,7 +28,8 @@ namespace GettingStarted.Views
         public MainView()
         {
             this.InitializeComponent();
-#if DEBUG
+
+#if DEBUG && NETFRAMEWORK
             this.AttachDevTools();
 #endif
 
@@ -60,9 +63,11 @@ namespace GettingStarted.Views
 
             async Task HandleSelectFileAsync(InteractionContext<Unit, string> context, CancellationToken cancellationToken)
             {
-                var dialog = new OpenFileDialog();
-                var files = await dialog.ShowAsync(this);
-                context.Output = files.FirstOrDefault();
+                var topLevel = TopLevel.GetTopLevel(this);
+
+                IReadOnlyList<IStorageFile> files = await topLevel.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions());
+
+                context.Output = files.Count > 0 ? files[0].TryGetLocalPath() : null;
                 context.IsHandled = true;
             }
         }

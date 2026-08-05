@@ -28,7 +28,7 @@
         <PackageReference Include="Microsoft.Extensions.Options" Version="6.0.0" />
         <!-- System.Reactive v4.4.1 is the latest version that properly targets net462. -->
         <PackageReference Condition="'$(TargetFramework)' == 'net462'" Include="System.Reactive" Version="4.4.1" />
-        <PackageReference Condition="'$(TargetFramework)' != 'net462'" Include="System.Reactive" Version="7.0.0-preview.1" />
+        <PackageReference Condition="'$(TargetFramework)' != 'net462'" Include="System.Reactive" Version="7.0.0" />
       </ItemGroup>
     </When>
 
@@ -37,7 +37,7 @@
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="2.1.0" />
         <PackageReference Include="Microsoft.Extensions.Logging" Version="2.1.0" />
         <PackageReference Include="Microsoft.Extensions.Options" Version="2.1.0" />
-        <PackageReference Include="System.Reactive" Version="7.0.0-preview.1" />
+        <PackageReference Include="System.Reactive" Version="7.0.0" />
       </ItemGroup>
     </When>
 
@@ -46,7 +46,7 @@
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="3.0.0" />
         <PackageReference Include="Microsoft.Extensions.Logging" Version="3.0.0" />
         <PackageReference Include="Microsoft.Extensions.Options" Version="3.0.0" />
-        <PackageReference Include="System.Reactive" Version="7.0.0-preview.1" />
+        <PackageReference Include="System.Reactive" Version="7.0.0" />
       </ItemGroup>
     </When>
 
@@ -55,7 +55,7 @@
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
         <PackageReference Include="Microsoft.Extensions.Logging" Version="8.0.0" />
         <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.0" />
-        <PackageReference Include="System.Reactive" Version="7.0.0-preview.1" />
+        <PackageReference Include="System.Reactive" Version="7.0.0" />
       </ItemGroup>
     </When>
 
@@ -64,7 +64,7 @@
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
         <PackageReference Include="Microsoft.Extensions.Logging" Version="9.0.0" />
         <PackageReference Include="Microsoft.Extensions.Options" Version="9.0.0" />
-        <PackageReference Include="System.Reactive" Version="7.0.0-preview.1" />
+        <PackageReference Include="System.Reactive" Version="7.0.0" />
       </ItemGroup>
     </When>
 
@@ -73,7 +73,7 @@
         <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
         <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
         <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.0" />
-        <PackageReference Include="System.Reactive" Version="7.0.0-preview.1" />
+        <PackageReference Include="System.Reactive" Version="7.0.0" />
       </ItemGroup>
     </When>
   </Choose>

@@ -50,7 +50,12 @@ namespace Karambolo.ReactiveMvvm.ViewActivation.Internal
                     handler => visual.DetachedFromVisualTree += handler,
                     handler => visual.DetachedFromVisualTree -= handler);
 
+#if NET8_0_OR_GREATER
+            var root = TopLevel.GetTopLevel(visual);
+            if (!(root is null))
+#else
             if (visual.GetVisualRoot() is TopLevel root)
+#endif
             {
                 IObservable<EventPattern<object>> rootClosedEvents = Observable.FromEventPattern(
                     handler => root.Closed += handler,

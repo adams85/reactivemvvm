@@ -10,16 +10,35 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="11.3.11" />
-    <PackageReference Include="Avalonia.Desktop" Version="11.3.11" />
-    <!-- Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration. -->
-    <PackageReference Include="Avalonia.Diagnostics" Version="11.3.11">
-        <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
-        <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
-    </PackageReference>
-    <PackageReference Include="Avalonia.Themes.Simple" Version="11.3.11" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.10" />
   </ItemGroup>
+
+  <Choose>
+    <When Condition="'$(TargetFramework)' == 'net472'">
+      <ItemGroup>
+        <PackageReference Include="Avalonia" Version="11.3.18" />
+        <PackageReference Include="Avalonia.Desktop" Version="11.3.18" />
+        <!-- Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration. -->
+        <PackageReference Include="Avalonia.Diagnostics" Version="11.3.18">
+          <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+          <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="Avalonia.Themes.Simple" Version="11.3.18" />
+      </ItemGroup>
+    </When>
+
+    <Otherwise>
+      <ItemGroup>
+        <PackageReference Include="Avalonia" Version="12.1.1" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.1.1" />
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+          <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+          <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="Avalonia.Themes.Simple" Version="12.1.1" />
+      </ItemGroup>
+    </Otherwise>
+  </Choose>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\source\Karambolo.ReactiveMvvm.Avalonia\Karambolo.ReactiveMvvm.Avalonia.csproj" />
